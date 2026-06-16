@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Políticas de Seguridad — Qualitas Test Team</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --azul-claro:   #56B7E0;
+    --azul-cl-bg:   #EAF6FC;
+    --azul-medio:   #2C86CC;
+    --azul-md-bg:   #E8F3FB;
+    --verde:        #2FCB80;
+    --verde-bg:     #E6F9F1;
+    --negro:        #111111;
+    --gris-bg:      #F5F6F7;
+    --gris-borde:   #DDE1E5;
+    --texto-sec:    #5A6472;
+    --texto-ter:    #8A929C;
+    --blanco:       #ffffff;
+    --radio:        10px;
+    --radio-lg:     14px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--gris-bg);
+    color: var(--negro);
+    min-height: 100vh;
+    padding: 32px 16px 48px;
+  }
+
+  /* ── encabezado ── */
+  header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .logo-banda {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--azul-cl-bg);
+    border: 2px solid var(--azul-claro);
+    border-radius: var(--radio-lg);
+    padding: 14px 32px;
+  }
+  .logo-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--azul-claro);
+  }
+  .logo-dot.verde { background: var(--verde); }
+  .logo-dot.medio { background: var(--azul-medio); }
+  header h1 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--negro);
+    letter-spacing: -0.3px;
+  }
+  header p {
+    font-size: 12px;
+    color: var(--azul-medio);
+    margin-top: 3px;
+  }
+
+  /* ── grid de áreas ── */
+  .areas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    max-width: 800px;
+    margin: 0 auto 20px;
+  }
+
+  .area-btn {
+    background: var(--blanco);
+    border: 1.5px solid var(--gris-borde);
+    border-radius: var(--radio);
+    padding: 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    outline: none;
+  }
+  .area-btn:hover { transform: translateY(-1px); border-color: var(--azul-claro); }
+  .area-btn:focus-visible { outline: 2px solid var(--azul-medio); outline-offset: 2px; }
+  .area-btn.active { border-width: 2px; }
+
+  .area-btn .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .area-btn .icono {
+    font-size: 18px;
+    width: 20px;
+    flex-shrink: 0;
+  }
+  .area-btn .titulo {
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--negro);
+  }
+  .area-btn .subtitulo {
+    font-size: 11px;
+    color: var(--texto-sec);
+    padding-left: 28px;
+  }
+  .area-btn .hint {
+    font-size: 11px;
+    padding-left: 28px;
+    margin-top: 6px;
+    color: var(--texto-ter);
+  }
+  .area-btn.active .titulo,
+  .area-btn.active .hint { color: inherit; }
+
+  /* ── panel de detalle ── */
+  #panel-detalle {
+    max-width: 800px;
+    margin: 0 auto 20px;
+    display: none;
+  }
+  #panel-detalle.visible { display: block; }
+
+  .panel-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .panel-icono { font-size: 24px; margin-top: 1px; }
+  .panel-titulo { font-size: 16px; font-weight: 600; }
+  .panel-desc { font-size: 12px; color: var(--texto-sec); margin-top: 3px; line-height: 1.5; }
+
+  .divisor { height: 1px; background: currentColor; opacity: 0.2; margin: 14px 0; }
+
+  .subgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 10px;
+  }
+
+  .sub-card {
+    background: var(--blanco);
+    border-radius: 9px;
+    padding: 12px 14px;
+    border: 1px solid;
+  }
+  .sub-card-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .sub-card-icono { font-size: 14px; }
+  .sub-card-titulo { font-size: 12px; font-weight: 600; }
+  .sub-card ul {
+    padding-left: 14px;
+    list-style: disc;
+  }
+  .sub-card li {
+    font-size: 11px;
+    color: var(--texto-sec);
+    margin-bottom: 3px;
+    line-height: 1.5;
+  }
+
+  /* ── marco normativo ── */
+  .normativa {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--azul-cl-bg);
+    border: 1.5px solid var(--azul-claro);
+    border-radius: var(--radio-lg);
+    padding: 16px 20px;
+  }
+  .normativa h3 {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--azul-medio);
+    margin-bottom: 10px;
+  }
+  .norma-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .norma-pill {
+    background: var(--blanco);
+    border: 1px solid var(--azul-claro);
+    border-radius: 7px;
+    padding: 5px 12px;
+  }
+  .norma-pill strong { font-size: 11px; color: var(--azul-medio); display: block; }
+  .norma-pill span   { font-size: 10px; color: var(--texto-sec); }
+
+  /* ── footer ── */
+  footer {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 11px;
+    color: var(--texto-ter);
+  }
+
+  @media (max-width: 480px) {
+    .areas-grid { grid-template-columns: 1fr 1fr; }
+    .subgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-banda">
+    <div class="logo-dot"></div>
+    <div class="logo-dot verde"></div>
+    <div class="logo-dot medio"></div>
+    <div>
+      <h1>Seguridad Qualitas</h1>
+      <p>Marco integral de políticas</p>
+    </div>
+  </div>
+</header>
+
+<div class="areas-grid" id="areas-grid"></div>
+<div id="panel-detalle"></div>
+
+<div class="normativa">
+  <h3>Marco normativo aplicado</h3>
+  <div class="norma-pills">
+    <div class="norma-pill"><strong>Ley 1581/2012</strong><span>Protección de datos personales</span></div>
+    <div class="norma-pill"><strong>MSPI MinTIC</strong><span>Modelo de seguridad y privacidad</span></div>
+    <div class="norma-pill"><strong>DIN 66399</strong><span>Destrucción de documentos físicos</span></div>
+    <div class="norma-pill"><strong>NIST SP 800-88</strong><span>Borrado seguro de medios digitales</span></div>
+    <div class="norma-pill"><strong>ISO/IEC 27032</strong><span>Ciberseguridad</span></div>
+    <div class="norma-pill"><strong>NIST SP 800-61</strong><span>Respuesta a incidentes</span></div>
+  </div>
+</div>
+
+<footer>Qualitas Test Team &mdash; Documento de uso interno</footer>
+
+<script>
+const Q = {
+  azulClaro:  "#56B7E0", azulClaroLight: "#EAF6FC",
+  verde:      "#2FCB80", verdeLight:     "#E6F9F1",
+  azulMedio:  "#2C86CC", azulMedioLight: "#E8F3FB",
+};
+
+const areas = [
+  {
+    id: "acceso",
+    title: "Acceso y contraseñas",
+    subtitle: "Autenticación segura",
+    color: Q.azulMedio, light: Q.azulMedioLight,
+    icon: "🔒",
+    descripcion: "Controles obligatorios para proteger el acceso a sistemas, dispositivos y aplicaciones corporativas.",
+    children: [
+      { title: "Contraseñas de dispositivos", icon: "💻", puntos: [
+          "Combinación de mayúsculas, minúsculas, números y símbolos",
+          "Bloqueo automático tras 5 minutos de inactividad",
+          "Renovación obligatoria cada 6 meses",
+      ]},
+      { title: "Contraseñas de aplicaciones", icon: "📱", puntos: [
+          "Mismos criterios de complejidad que dispositivos",
+          "MFA obligatorio para usuarios con privilegios de administrador",
+          "Contactar al SysAdmin para habilitación de MFA",
+      ]},
+      { title: "Bitwarden — gestor corporativo", icon: "🗝️", puntos: [
+          "Uso obligatorio para todos los colaboradores",
+          "Contraseñas únicas por cada servicio o aplicación",
+          "Prohibido almacenar contraseñas en navegadores o texto plano",
+      ]},
+      { title: "Conexiones seguras", icon: "🛡️", puntos: [
+          "Evitar redes WiFi públicas o desconocidas",
+          "Usar VPN o SSL para acceso remoto a recursos corporativos",
+          "Verificar certificado HTTPS antes de ingresar datos",
+      ]},
+      { title: "Confidencialidad", icon: "🙈", puntos: [
+          "Las contraseñas son personales e intransferibles",
+          "Prohibido compartir con compañeros, terceros o externos",
+          "No guardar contraseñas en dispositivos ajenos a la empresa",
+      ]},
+      { title: "Acceso desde equipos externos", icon: "🖥️", puntos: [
+          "Usar siempre modo incógnito en equipos ajenos",
+          "No guardar sesiones ni contraseñas en esos dispositivos",
+          "Acceso restringido según rol — modelo RBAC",
+      ]},
+    ],
+  },
+  {
+    id: "datos",
+    title: "Datos e información",
+    subtitle: "Gestión y clasificación",
+    color: Q.verde, light: Q.verdeLight,
+    icon: "🗄️",
+    descripcion: "Políticas para el almacenamiento, clasificación, retención y destrucción segura de la información corporativa y de clientes.",
+    children: [
+      { title: "Almacenamiento seguro", icon: "☁️", puntos: [
+          "OneDrive como plataforma oficial corporativa",
+          "Información cifrada en reposo y en tránsito",
+          "Prohibido almacenar datos laborales en dispositivos personales",
+      ]},
+      { title: "Clasificación — 3 niveles", icon: "🏷️", puntos: [
+          "Confidencial: datos personales, financieros, secretos comerciales",
+          "Interno: documentos operativos y comunicaciones internas",
+          "Público: material de marketing e informes públicos",
+      ]},
+      { title: "Control de acceso", icon: "👥", puntos: [
+          "Verificar destinatario y permisos antes de compartir en OneDrive",
+          "Solo personal autorizado accede a información de clientes",
+          "Separación estricta entre datos personales y laborales",
+      ]},
+      { title: "Periodos de retención", icon: "⏱️", puntos: [
+          "Información de clientes: según Ley 1581/2012 y Decreto 1377/2013",
+          "Auditorías e informes legales: mínimo 5 años",
+          "Contratos y acuerdos: mínimo 5 años tras su finalización",
+      ]},
+      { title: "Destrucción segura", icon: "🗑️", puntos: [
+          "Documentos físicos: destructoras DIN 66399 nivel P-4 o superior",
+          "Medios digitales: borrado seguro estándar NIST SP 800-88",
+          "Requiere aprobación del Oficial de Protección de Datos",
+      ]},
+      { title: "Descargas y software", icon: "⬇️", puntos: [
+          "Descargar solo desde sitios oficiales con certificado SSL",
+          "Prohibido instalar ejecutables de fuentes desconocidas",
+          "No usar pendrives externos sin formateo previo y validación",
+      ]},
+    ],
+  },
+  {
+    id: "ciber",
+    title: "Ciberseguridad",
+    subtitle: "Marcos y estándares",
+    color: Q.azulClaro, light: Q.azulClaroLight,
+    icon: "🛡️",
+    descripcion: "Qualitas adopta cuatro marcos internacionales como base de su estrategia de ciberseguridad, alineando controles técnicos con objetivos de negocio.",
+    children: [
+      { title: "ISO/IEC 27032", icon: "🌐", puntos: [
+          "Protección integral en el ciberespacio",
+          "Gestión continua de amenazas y vulnerabilidades",
+          "Colaboración interna y externa con partes interesadas",
+          "Simulaciones periódicas de ciberataques (tabletop exercises)",
+      ]},
+      { title: "NIST SP800 / SP1800", icon: "📄", puntos: [
+          "SP 800-61: Plan de respuesta a incidentes por fases",
+          "SP 800-53: Control de accesos basado en roles (RBAC)",
+          "SP 800-171: Protección de información controlada no clasificada",
+          "Monitoreo continuo de intentos de acceso no autorizados",
+      ]},
+      { title: "CIS Critical Security Controls", icon: "✅", puntos: [
+          "Adopción de los 20 controles críticos del CIS",
+          "Gestión de inventario de hardware y software",
+          "Configuración segura de dispositivos y aplicaciones",
+          "IDS/IPS para detección de intrusiones en red",
+      ]},
+      { title: "COBIT 5 for Information Security", icon: "🏢", puntos: [
+          "Gobernanza alineada con objetivos estratégicos",
+          "Roles y responsabilidades claramente asignados",
+          "Comité de seguridad que revisa iniciativas periódicamente",
+          "Cumplimiento de normativas regulatorias",
+      ]},
+      { title: "Controles operativos", icon: "⚙️", puntos: [
+          "Antivirus actualizado en todos los equipos laborales",
+          "Análisis completo mensual del equipo",
+          "Prohibición de hacking o sniffing sin autorización del SysAdmin",
+          "Licencias legítimas obligatorias — cero software pirata",
+      ]},
+      { title: "Seguridad física", icon: "🏰", puntos: [
+          "Evitar líquidos cerca de equipos de trabajo",
+          "Transporte discreto: no dejar equipos visibles en vehículos",
+          "Uso de maletines acolchados para protección contra golpes",
+          "No permitir uso del equipo a personas no autorizadas sin supervisión",
+      ]},
+    ],
+  },
+  {
+    id: "incidentes",
+    title: "Respuesta a incidentes",
+    subtitle: "Plan estructurado NIST",
+    color: Q.azulMedio, light: Q.azulMedioLight,
+    icon: "⚠️",
+    descripcion: "Plan de 7 fases basado en NIST SP 800-61 para detectar, contener, erradicar y aprender de cualquier incidente de seguridad.",
+    children: [
+      { title: "1. Preparación", icon: "🔧", puntos: [
+          "Capacitaciones periódicas para todo el personal",
+          "Herramientas de monitoreo y sistemas de detección de intrusiones",
+          "Designación y entrenamiento del Equipo de Respuesta (IRT)",
+      ]},
+      { title: "2. Detección e identificación", icon: "🔎", puntos: [
+          "Monitoreo continuo de anomalías en tiempo real",
+          "Canales de notificación: correo seguro, tickets, mensajería",
+          "Evaluación inicial: naturaleza, alcance, impacto y severidad",
+      ]},
+      { title: "3. Contención", icon: "🚧", puntos: [
+          "Corto plazo: desconectar sistemas, bloquear IPs, desactivar cuentas",
+          "Largo plazo: parches, actualización de configuraciones, restaurar desde backups",
+      ]},
+      { title: "4. Erradicación", icon: "🐛", puntos: [
+          "Análisis forense para identificar la causa raíz",
+          "Eliminación de malware y accesos no autorizados",
+          "Aplicación de medidas correctivas para prevenir recurrencia",
+      ]},
+      { title: "5. Recuperación", icon: "🔄", puntos: [
+          "Restauración de sistemas a estado normal de operación",
+          "Validación y pruebas de funcionamiento seguro",
+          "Monitoreo post-incidente para detectar compromiso residual",
+      ]},
+      { title: "6. Notificación y lecciones", icon: "📢", puntos: [
+          "Comunicación a dirección, empleados, clientes y reguladores",
+          "Cumplimiento de plazos según Ley 1581/2012",
+          "Revisión post-incidente y actualización del plan",
+          "Simulaciones anuales para probar la efectividad del plan",
+      ]},
+    ],
+  },
+  {
+    id: "responsabilidades",
+    title: "Responsabilidades",
+    subtitle: "Roles y cumplimiento",
+    color: Q.verde, light: Q.verdeLight,
+    icon: "👤",
+    descripcion: "Estructura de roles definida conforme al MSPI del MinTIC para asegurar la gestión efectiva de la seguridad en toda la organización.",
+    children: [
+      { title: "Alta dirección", icon: "💼", puntos: [
+          "Aprobar y apoyar políticas y estrategias de seguridad",
+          "Asignar los recursos necesarios para su implementación",
+          "Revisar periódicamente reportes de auditoría e incidentes",
+      ]},
+      { title: "CISO / Gestión de seguridad", icon: "🛡️", puntos: [
+          "Desarrollar y mantener el Programa de Seguridad de la Información",
+          "Realizar análisis de riesgos y verificar controles",
+          "Coordinar respuesta ante incidentes",
+          "Asegurar capacitación y concienciación del equipo",
+      ]},
+      { title: "Responsable de ciberseguridad", icon: "📡", puntos: [
+          "Supervisar seguridad de red, sistemas y aplicaciones",
+          "Implementar firewalls, IDS/IPS y soluciones antivirus",
+          "Realizar pruebas periódicas de penetración",
+      ]},
+      { title: "Resp. protección de datos", icon: "🪪", puntos: [
+          "Asegurar cumplimiento de Ley 1581/2012",
+          "Supervisar tratamiento de información de clientes",
+          "Atender solicitudes de rectificación, actualización o supresión",
+      ]},
+      { title: "Admins de sistemas y redes", icon: "🖥️", puntos: [
+          "Configurar y mantener infraestructura según estándares",
+          "Controlar y monitorear acceso a sistemas y redes",
+          "Realizar backups y mantener planes de recuperación actualizados",
+      ]},
+      { title: "Todos los colaboradores", icon: "✔️", puntos: [
+          "Cumplir todas las políticas y procedimientos de seguridad",
+          "Reportar inmediatamente cualquier incidente o sospecha",
+          "Participar en capacitaciones y programas de concienciación",
+      ]},
+    ],
+  },
+];
+
+let activeId = null;
+
+function renderAreas() {
+  const grid = document.getElementById("areas-grid");
+  grid.innerHTML = areas.map(area => `
+    <button class="area-btn${activeId === area.id ? ' active' : ''}"
+      id="btn-${area.id}"
+      onclick="toggle('${area.id}')"
+      style="${activeId === area.id
+        ? `background:${area.light};border-color:${area.color};color:${area.color}`
+        : ''}">
+      <div class="row">
+        <span class="icono">${area.icon}</span>
+        <span class="titulo" style="${activeId === area.id ? `color:${area.color}` : ''}">${area.title}</span>
+      </div>
+      <div class="subtitulo">${area.subtitle}</div>
+      <div class="hint" style="${activeId === area.id ? `color:${area.color}` : ''}">
+        ${activeId === area.id ? '▲ Cerrar' : `${area.children.length} controles ▼`}
+      </div>
+    </button>
+  `).join("");
+}
+
+function renderPanel() {
+  const panel = document.getElementById("panel-detalle");
+  if (!activeId) { panel.classList.remove("visible"); panel.innerHTML = ""; return; }
+
+  const area = areas.find(a => a.id === activeId);
+  panel.classList.add("visible");
+  panel.style.background = area.light;
+  panel.style.border = `2px solid ${area.color}`;
+  panel.style.borderRadius = "14px";
+  panel.style.padding = "20px 22px";
+
+  const subcards = area.children.map(child => `
+    <div class="sub-card" style="border-color:${area.color}">
+      <div class="sub-card-head">
+        <span class="sub-card-icono">${child.icon}</span>
+        <span class="sub-card-titulo" style="color:${area.color}">${child.title}</span>
+      </div>
+      <ul>${child.puntos.map(p => `<li>${p}</li>`).join("")}</ul>
+    </div>
+  `).join("");
+
+  panel.innerHTML = `
+    <div class="panel-header">
+      <span class="panel-icono">${area.icon}</span>
+      <div>
+        <div class="panel-titulo" style="color:${area.color}">${area.title}</div>
+        <div class="panel-desc">${area.descripcion}</div>
+      </div>
+    </div>
+    <div class="divisor" style="background:${area.color}"></div>
+    <div class="subgrid">${subcards}</div>
+  `;
+}
+
+function toggle(id) {
+  activeId = activeId === id ? null : id;
+  renderAreas();
+  renderPanel();
+  if (activeId) {
+    setTimeout(() => {
+      document.getElementById("panel-detalle").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 50);
+  }
+}
+
+renderAreas();
+renderPanel();
+</script>
+</body>
+</html>
